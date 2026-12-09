@@ -15,7 +15,7 @@ namespace my_wardrobe
             InitializeComponent();
         }
 
-        // Переход с главного экрана
+        // Переход на экран гардероба
         private void OpenWardrobe_Click(object sender, RoutedEventArgs e)
         {
             StartScreen.Visibility = Visibility.Collapsed;
@@ -29,7 +29,7 @@ namespace my_wardrobe
             StartScreen.Visibility = Visibility.Visible;
         }
 
-        // Открытие выбранной категории
+        // Открытие категории одежды или аксессуаров
         private void OpenCategory_Click(object sender, RoutedEventArgs e)
         {
             Button button = sender as Button;
@@ -52,7 +52,7 @@ namespace my_wardrobe
             window.ShowDialog();
         }
 
-        // Пока заглушка для генерации образа
+        // Генерация образа (пока заглушка)
         private void GenerateOutfit_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show(

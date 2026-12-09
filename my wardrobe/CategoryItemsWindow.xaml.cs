@@ -1,6 +1,5 @@
 ﻿
 using Microsoft.Win32;
-using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
@@ -29,14 +28,14 @@ namespace my_wardrobe
             currentSeason = season;
             currentCategory = category;
 
-            WindowTitle.Text = season.ToUpper() + " — " +
-                               category.ToUpper();
+            WindowTitle.Text = season == "Аксессуары"
+                ? category.ToUpper()
+                : season.ToUpper() + " — " + category.ToUpper();
 
             CategoryDescription.Text =
-                "Добавляй сюда фотографии: " +
-                category.ToLower() + " (" + season.ToLower() + ")";
+                "Добавляй сюда фотографии: " + category.ToLower();
 
-            // Показываем только вещи выбранной категории
+            // Загружаем вещи только из выбранной категории
             foreach (Clothing item in allClothes)
             {
                 if (item.Season == currentSeason &&
@@ -56,8 +55,7 @@ namespace my_wardrobe
         {
             OpenFileDialog dialog = new OpenFileDialog();
 
-            dialog.Title = "Выбери фотографию одежды";
-
+            dialog.Title = "Выбери фотографию";
             dialog.Filter =
                 "Изображения|*.jpg;*.jpeg;*.png;*.bmp";
 
@@ -89,7 +87,7 @@ namespace my_wardrobe
             if (selected == null)
             {
                 MessageBox.Show(
-                    "Сначала выбери вещь, которую хочешь удалить.",
+                    "Сначала выбери фотографию, которую хочешь удалить.",
                     "My Wardrobe",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -103,7 +101,7 @@ namespace my_wardrobe
             UpdateEmptyText();
         }
 
-        // Обновление сообщения о пустом списке
+        // Обновление пустого списка
         private void UpdateEmptyText()
         {
             EmptyText.Visibility =

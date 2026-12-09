@@ -12,9 +12,9 @@
     <Window.Resources>
 
         <Style x:Key="SeasonButton" TargetType="Button">
-            <Setter Property="Height" Value="75"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="Height" Value="65"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="FontSize" Value="22"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -22,10 +22,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                                CornerRadius="25">
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
+                                CornerRadius="22">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -33,10 +32,9 @@
         </Style>
 
         <Style x:Key="CategoryButton" TargetType="Button">
-            <Setter Property="Height" Value="76"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="FontSize" Value="17"/>
-            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="68"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="Foreground" Value="#252525"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -45,10 +43,32 @@
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
                                 CornerRadius="18"
-                                Padding="8">
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
+                                Padding="4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AccessoryButton" TargetType="Button">
+            <Setter Property="Height" Value="115"/>
+            <Setter Property="Width" Value="105"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#473A28"/>
+            <Setter Property="Background" Value="#FFD18D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="22">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -56,14 +76,14 @@
         </Style>
 
         <Style x:Key="MainButton" TargetType="Button">
-            <Setter Property="Height" Value="75"/>
-            <Setter Property="Width" Value="390"/>
-            <Setter Property="FontSize" Value="27"/>
+            <Setter Property="Height" Value="70"/>
+            <Setter Property="Width" Value="380"/>
+            <Setter Property="FontSize" Value="25"/>
             <Setter Property="Foreground" Value="#477957"/>
             <Setter Property="Background" Value="#FFD7EB"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="BorderBrush" Value="#315C43"/>
-            <Setter Property="BorderThickness" Value="8"/>
+            <Setter Property="BorderThickness" Value="7"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -71,10 +91,9 @@
                         <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="30">
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
+                                CornerRadius="28">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -99,28 +118,25 @@
             <StackPanel Grid.Row="1"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
-                        Margin="35">
+                        Margin="25">
 
                 <TextBlock Text="СОЗДАЙ СВОЙ"
                            FontSize="65"
                            FontWeight="Bold"
                            Foreground="#315C43"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap"/>
+                           TextAlignment="Center"/>
 
                 <TextBlock Text="РАЗНООБРАЗНЫЙ"
                            FontSize="65"
                            FontWeight="Bold"
                            Foreground="#315C43"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap"/>
+                           TextAlignment="Center"/>
 
                 <TextBlock Text="ОБРАЗ СЕЙЧАС!"
                            FontSize="65"
                            FontWeight="Bold"
                            Foreground="#315C43"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap"/>
+                           TextAlignment="Center"/>
 
                 <TextBlock Text="MY WARDROBE"
                            FontSize="22"
@@ -143,34 +159,75 @@
 
         <Grid x:Name="SelectionScreen"
               Visibility="Collapsed"
-              Margin="25">
+              Margin="12">
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="65"/>
+                <RowDefinition Height="55"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="90"/>
+                <RowDefinition Height="85"/>
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0"
                        Text="МОЙ ГАРДЕРОБ"
-                       FontSize="30"
+                       FontSize="27"
                        FontWeight="Bold"
                        Foreground="#315C43"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"/>
 
-            <UniformGrid Grid.Row="1"
-                         Columns="4"
-                         Margin="0,10">
 
-                <!-- ЗИМА -->
+            <!-- ОСНОВНАЯ СЕТКА -->
 
-                <Border Margin="5"
-                        Background="#DFF8F5"
-                        CornerRadius="20"
-                        Padding="5">
+            <Grid Grid.Row="1">
 
-                    <StackPanel>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="115"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="115"/>
+                </Grid.ColumnDefinitions>
+
+
+                <!-- ЛЕВЫЕ АКСЕССУАРЫ -->
+
+                <Grid Grid.Column="0">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0"
+                                VerticalAlignment="Center">
+
+                        <Button Content="ГОЛОВА"
+                                Style="{StaticResource AccessoryButton}"
+                                Tag="Аксессуары|Для головы"
+                                Click="OpenCategory_Click"/>
+
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1"
+                                VerticalAlignment="Center">
+
+                        <Button Content="РУКИ"
+                                Style="{StaticResource AccessoryButton}"
+                                Tag="Аксессуары|Для рук"
+                                Click="OpenCategory_Click"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+
+                <!-- ЧЕТЫРЕ СЕЗОНА -->
+
+                <UniformGrid Grid.Column="1"
+                             Columns="4"
+                             Margin="0,0,0,0">
+
+                    <!-- ЗИМА -->
+
+                    <StackPanel Margin="2">
 
                         <Button Content="ЗИМА"
                                 Background="#49BBD5"
@@ -182,7 +239,7 @@
                                 Style="{StaticResource CategoryButton}"
                                 Click="OpenCategory_Click"/>
 
-                        <Button Content="ЛЁГКАЯ ОДЕЖДА"
+                        <Button Content="ЛЁГКАЯ"
                                 Background="#A4DFED"
                                 Tag="Зима|Лёгкая одежда"
                                 Style="{StaticResource CategoryButton}"
@@ -201,17 +258,11 @@
                                 Click="OpenCategory_Click"/>
 
                     </StackPanel>
-                </Border>
 
 
-                <!-- ВЕСНА -->
+                    <!-- ВЕСНА -->
 
-                <Border Margin="5"
-                        Background="#FFF0F6"
-                        CornerRadius="20"
-                        Padding="5">
-
-                    <StackPanel>
+                    <StackPanel Margin="2">
 
                         <Button Content="ВЕСНА"
                                 Background="#D45D9E"
@@ -223,7 +274,7 @@
                                 Style="{StaticResource CategoryButton}"
                                 Click="OpenCategory_Click"/>
 
-                        <Button Content="ЛЁГКАЯ ОДЕЖДА"
+                        <Button Content="ЛЁГКАЯ"
                                 Background="#E9B1CF"
                                 Tag="Весна|Лёгкая одежда"
                                 Style="{StaticResource CategoryButton}"
@@ -242,17 +293,11 @@
                                 Click="OpenCategory_Click"/>
 
                     </StackPanel>
-                </Border>
 
 
-                <!-- ОСЕНЬ -->
+                    <!-- ОСЕНЬ -->
 
-                <Border Margin="5"
-                        Background="#FFF9D9"
-                        CornerRadius="20"
-                        Padding="5">
-
-                    <StackPanel>
+                    <StackPanel Margin="2">
 
                         <Button Content="ОСЕНЬ"
                                 Background="#E4D45D"
@@ -264,7 +309,7 @@
                                 Style="{StaticResource CategoryButton}"
                                 Click="OpenCategory_Click"/>
 
-                        <Button Content="ЛЁГКАЯ ОДЕЖДА"
+                        <Button Content="ЛЁГКАЯ"
                                 Background="#F4EAB2"
                                 Tag="Осень|Лёгкая одежда"
                                 Style="{StaticResource CategoryButton}"
@@ -283,17 +328,11 @@
                                 Click="OpenCategory_Click"/>
 
                     </StackPanel>
-                </Border>
 
 
-                <!-- ЛЕТО -->
+                    <!-- ЛЕТО -->
 
-                <Border Margin="5"
-                        Background="#E8F8E1"
-                        CornerRadius="20"
-                        Padding="5">
-
-                    <StackPanel>
+                    <StackPanel Margin="2">
 
                         <Button Content="ЛЕТО"
                                 Background="#65B64E"
@@ -305,7 +344,7 @@
                                 Style="{StaticResource CategoryButton}"
                                 Click="OpenCategory_Click"/>
 
-                        <Button Content="ЛЁГКАЯ ОДЕЖДА"
+                        <Button Content="ЛЁГКАЯ"
                                 Background="#B6E0AC"
                                 Tag="Лето|Лёгкая одежда"
                                 Style="{StaticResource CategoryButton}"
@@ -324,15 +363,51 @@
                                 Click="OpenCategory_Click"/>
 
                     </StackPanel>
-                </Border>
 
-            </UniformGrid>
+                </UniformGrid>
+
+
+                <!-- ПРАВЫЕ АКСЕССУАРЫ -->
+
+                <Grid Grid.Column="2">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0"
+                                VerticalAlignment="Center">
+
+                        <Button Content="ШЕЯ"
+                                Style="{StaticResource AccessoryButton}"
+                                Tag="Аксессуары|Для шеи"
+                                Click="OpenCategory_Click"/>
+
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1"
+                                VerticalAlignment="Center">
+
+                        <Button Content="НОГИ"
+                                Style="{StaticResource AccessoryButton}"
+                                Tag="Аксессуары|Для ног"
+                                Click="OpenCategory_Click"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Grid>
+
+
+            <!-- НИЖНИЕ КНОПКИ -->
 
             <Button Grid.Row="2"
                     Content="← НАЗАД"
-                    Width="180"
-                    Height="55"
-                    FontSize="20"
+                    Width="160"
+                    Height="50"
+                    FontSize="18"
                     Background="#315C43"
                     Foreground="White"
                     BorderThickness="0"
@@ -352,4 +427,3 @@
 
     </Grid>
 </Window>
-

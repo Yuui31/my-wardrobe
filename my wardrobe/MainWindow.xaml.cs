@@ -1,5 +1,7 @@
 ﻿
+
 using System;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -18,9 +20,16 @@ namespace my_wardrobe
             "Уютный образ на каждый день"
         };
 
+        // Список одежды
+        public ObservableCollection<Clothing> Clothes { get; set; }
+
         public MainWindow()
         {
             InitializeComponent();
+
+            Clothes = new ObservableCollection<Clothing>();
+
+            ClothingItemsControl.ItemsSource = Clothes;
         }
 
         // Изменение температуры
@@ -28,7 +37,7 @@ namespace my_wardrobe
             object sender,
             RoutedPropertyChangedEventArgs<double> e)
         {
-            if (TemperatureText != null)
+            if (TemperatureText != null && TemperatureSlider != null)
             {
                 int temperature = (int)TemperatureSlider.Value;
 
@@ -61,11 +70,29 @@ namespace my_wardrobe
             object sender,
             RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Здесь будет открываться окно добавления одежды.",
-                "Мой гардероб",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            AddClothingWindow window = new AddClothingWindow();
+
+            window.Owner = this;
+
+            if (window.ShowDialog() == true)
+            {
+                Clothing newClothing = new Clothing()
+                {
+                    Name = window.ClothingName,
+                    Category = window.Category,
+                    Color = window.Color,
+                    Season = window.Season,
+                    ImagePath = window.ImagePath
+                };
+
+                Clothes.Add(newClothing);
+
+                MessageBox.Show(
+                    "Вещь успешно добавлена в гардероб! ♡",
+                    "My Wardrobe",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
         }
     }
 }

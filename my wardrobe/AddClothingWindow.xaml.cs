@@ -1,6 +1,9 @@
 ﻿
+
 using Microsoft.Win32;
+using System;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 
 namespace my_wardrobe
@@ -21,6 +24,7 @@ namespace my_wardrobe
         private void SelectImage_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
+
             dialog.Filter = "Изображения|*.jpg;*.jpeg;*.png;*.bmp";
 
             if (dialog.ShowDialog() == true)
@@ -28,7 +32,7 @@ namespace my_wardrobe
                 ImagePath = dialog.FileName;
 
                 ClothingImage.Source = new BitmapImage(
-                    new System.Uri(ImagePath));
+                    new Uri(ImagePath));
 
                 ImagePlaceholder.Visibility = Visibility.Collapsed;
             }
@@ -36,27 +40,33 @@ namespace my_wardrobe
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameTextBox.Text))
+            string name = NameTextBox.Text.Trim();
+            string category = CategoryComboBox.Text.Trim();
+            string color = ColorTextBox.Text.Trim();
+            string season = SeasonComboBox.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
             {
                 MessageBox.Show("Введите название вещи!");
                 return;
             }
 
-            if (CategoryComboBox.SelectedItem == null ||
-                SeasonComboBox.SelectedItem == null)
+            if (string.IsNullOrWhiteSpace(category))
             {
-                MessageBox.Show("Выберите категорию и сезон!");
+                MessageBox.Show("Выберите категорию!");
                 return;
             }
 
-            ClothingName = NameTextBox.Text;
-            Category = ((System.Windows.Controls.ComboBoxItem)
-                CategoryComboBox.SelectedItem).Content.ToString();
+            if (string.IsNullOrWhiteSpace(season))
+            {
+                MessageBox.Show("Выберите сезон!");
+                return;
+            }
 
-            Color = ColorTextBox.Text;
-
-            Season = ((System.Windows.Controls.ComboBoxItem)
-                SeasonComboBox.SelectedItem).Content.ToString();
+            ClothingName = name;
+            Category = category;
+            Color = color;
+            Season = season;
 
             DialogResult = true;
             Close();

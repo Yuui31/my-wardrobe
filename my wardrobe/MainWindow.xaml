@@ -472,78 +472,91 @@
 
                         </DockPanel>
 
+
                         <ScrollViewer Grid.Row="1"
-                                      VerticalScrollBarVisibility="Auto">
+              VerticalScrollBarVisibility="Auto">
 
-                            <ItemsControl x:Name="ClothingItemsControl">
-                                <StackPanel Margin="0,0,0,15">
-                                    <TextBlock
-        x:Name="OutfitIcon"
-        Text="👗"
-        FontSize="36"
-        HorizontalAlignment="Center"
-        Margin="0,5,0,10"/>
+                            <StackPanel>
+
+                                <!-- БЛОК ГЕНЕРАЦИИ ОБРАЗА -->
+
+                                <StackPanel Margin="0,0,0,20">
 
                                     <TextBlock
-        x:Name="OutfitDescription"
-        Text="Здесь появится твой образ"
-        FontSize="18"
-        FontWeight="SemiBold"
-        TextAlignment="Center"
-        TextWrapping="Wrap"
-        Foreground="#665A5D"/>
+                x:Name="OutfitIcon"
+                Text="👗"
+                FontSize="36"
+                HorizontalAlignment="Center"
+                Margin="0,5,0,10"/>
+
+                                    <TextBlock
+                x:Name="OutfitDescription"
+                Text="Здесь появится твой образ"
+                FontSize="18"
+                FontWeight="SemiBold"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
+                Foreground="#665A5D"/>
+
                                 </StackPanel>
 
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <WrapPanel/>
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
+                                <!-- СПИСОК ОДЕЖДЫ -->
 
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
+                                <ItemsControl x:Name="ClothingItemsControl">
 
-                                        <Border Width="175"
-                                                Margin="7"
-                                                Padding="10"
-                                                Background="#F8EDEF"
-                                                CornerRadius="18">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
 
-                                            <StackPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
 
-                                                <Image Source="{Binding ImagePath}"
-                                                       Height="135"
-                                                       Stretch="UniformToFill"/>
+                                            <Border Width="175"
+                            Margin="7"
+                            Padding="10"
+                            Background="#F8EDEF"
+                            CornerRadius="18">
 
-                                                <TextBlock Text="{Binding Name}"
-                                                           FontSize="16"
-                                                           FontWeight="Bold"
-                                                           Foreground="#393536"
-                                                           Margin="0,8,0,4"
-                                                           TextWrapping="Wrap"/>
+                                                <StackPanel>
 
-                                                <TextBlock Text="{Binding Category}"
-                                                           Foreground="#806E73"
-                                                           FontSize="13"/>
+                                                    <Image Source="{Binding ImagePath}"
+                                   Height="135"
+                                   Stretch="UniformToFill"/>
 
-                                                <TextBlock Text="{Binding Color}"
-                                                           Foreground="#968B8D"
-                                                           FontSize="13"/>
+                                                    <TextBlock Text="{Binding Name}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="#393536"
+                                       Margin="0,8,0,4"
+                                       TextWrapping="Wrap"/>
 
-                                                <TextBlock Text="{Binding Season}"
-                                                           Foreground="#968B8D"
-                                                           FontSize="13"/>
+                                                    <TextBlock Text="{Binding Category}"
+                                       Foreground="#806E73"
+                                       FontSize="13"/>
 
-                                            </StackPanel>
+                                                    <TextBlock Text="{Binding Color}"
+                                       Foreground="#968B8D"
+                                       FontSize="13"/>
 
-                                        </Border>
+                                                    <TextBlock Text="{Binding Season}"
+                                       Foreground="#968B8D"
+                                       FontSize="13"/>
 
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
+                                                </StackPanel>
 
-                            </ItemsControl>
+                                            </Border>
+
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                            </StackPanel>
 
                         </ScrollViewer>
+
 
                     </Grid>
                 </Border>

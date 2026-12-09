@@ -8,8 +8,6 @@
         Background="#F8F3F1">
 
     <Window.Resources>
-
-        <!-- Цветовая палитра -->
         <SolidColorBrush x:Key="Pink" Color="#EBC3CD"/>
         <SolidColorBrush x:Key="LightPink" Color="#F8E5E9"/>
         <SolidColorBrush x:Key="Mint" Color="#A9CFC2"/>
@@ -18,7 +16,6 @@
         <SolidColorBrush x:Key="TextColor" Color="#393536"/>
         <SolidColorBrush x:Key="Muted" Color="#968B8D"/>
 
-        <!-- Обычная кнопка меню -->
         <Style x:Key="MenuButton" TargetType="Button">
             <Setter Property="Height" Value="53"/>
             <Setter Property="Margin" Value="0,5"/>
@@ -44,7 +41,6 @@
             </Setter>
         </Style>
 
-        <!-- Мятная кнопка -->
         <Style x:Key="MintButton" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource Mint}"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
@@ -67,7 +63,6 @@
             </Setter>
         </Style>
 
-        <!-- Карточки -->
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource Cream}"/>
             <Setter Property="CornerRadius" Value="25"/>
@@ -91,7 +86,6 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- ЛЕВАЯ ПАНЕЛЬ -->
         <Border Grid.Column="0"
                 Background="#F6DDE3"
                 CornerRadius="25,0,0,25"
@@ -104,7 +98,6 @@
                     <RowDefinition Height="110"/>
                 </Grid.RowDefinitions>
 
-                <!-- Логотип -->
                 <StackPanel Grid.Row="0"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
@@ -123,7 +116,6 @@
                                Margin="0,8"/>
                 </StackPanel>
 
-                <!-- Меню -->
                 <StackPanel Grid.Row="1" Margin="0,15,0,0">
 
                     <Button Style="{StaticResource MenuButton}"
@@ -169,7 +161,6 @@
 
                 </StackPanel>
 
-                <!-- Нижняя декоративная карточка -->
                 <Border Grid.Row="2"
                         Background="#FFF3F3"
                         CornerRadius="20"

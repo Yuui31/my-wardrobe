@@ -1,9 +1,9 @@
 ﻿
+
 using System;
 using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -178,6 +178,21 @@ namespace my_wardrobe
             window.ShowDialog();
         }
 
+        // ПОЛУЧЕНИЕ СЛУЧАЙНОЙ ВЕЩИ ИЗ КАТЕГОРИИ
+        private Clothing GetRandomClothing(string season, string category)
+        {
+            Clothing[] available = Clothes
+                .Where(item =>
+                    item.Season == season &&
+                    item.Category == category)
+                .ToArray();
+
+            if (available.Length == 0)
+                return null;
+
+            return available[random.Next(available.Length)];
+        }
+
         // ПОДБОР СЛУЧАЙНОГО ОБРАЗА
         private void GenerateOutfit_Click(object sender, RoutedEventArgs e)
         {
@@ -192,54 +207,42 @@ namespace my_wardrobe
                 return;
             }
 
-            string[] categories =
-            {
-                "Верх",
-                "Лёгкая одежда",
-                "Низ",
-                "Обувь"
-            };
+            // ОДЕЖДА ВЫБРАННОГО СЕЗОНА
+            Clothing upper = GetRandomClothing(selectedSeason, "Верх");
 
-            StringBuilder outfit = new StringBuilder();
+            Clothing light = GetRandomClothing(
+                selectedSeason, "Лёгкая одежда");
 
-            outfit.AppendLine("ТВОЙ ОБРАЗ");
-            outfit.AppendLine("Время года: " + selectedSeason);
-            outfit.AppendLine();
+            Clothing bottom = GetRandomClothing(selectedSeason, "Низ");
 
-            int selectedCount = 0;
+            Clothing shoes = GetRandomClothing(
+                selectedSeason, "Обувь");
 
-            foreach (string category in categories)
-            {
-                // Ищем вещи только выбранного сезона
-                Clothing[] availableClothes = Clothes
-                    .Where(item =>
-                        item.Season == selectedSeason &&
-                        item.Category == category)
-                    .ToArray();
+            // АКСЕССУАРЫ
+            Clothing head = GetRandomClothing(
+                "Аксессуары", "Для головы");
 
-                if (availableClothes.Length > 0)
-                {
-                    // Случайно выбираем одну вещь
-                    Clothing randomClothing =
-                        availableClothes[random.Next(availableClothes.Length)];
+            Clothing hands = GetRandomClothing(
+                "Аксессуары", "Для рук");
 
-                    outfit.AppendLine(
-                        category + ": " + randomClothing.Name);
+            Clothing neck = GetRandomClothing(
+                "Аксессуары", "Для шеи");
 
-                    selectedCount++;
-                }
-                else
-                {
-                    outfit.AppendLine(category + ": пока нет вещей");
-                }
-            }
+            Clothing legs = GetRandomClothing(
+                "Аксессуары", "Для ног");
 
-            outfit.AppendLine();
-
-            if (selectedCount == 0)
+            // ПРОВЕРЯЕМ, ЕСТЬ ЛИ ХОТЯ БЫ ОДНА ВЕЩЬ
+            if (upper == null &&
+                light == null &&
+                bottom == null &&
+                shoes == null &&
+                head == null &&
+                hands == null &&
+                neck == null &&
+                legs == null)
             {
                 MessageBox.Show(
-                    "В твоём гардеробе пока нет вещей для этого сезона. " +
+                    "В твоём гардеробе пока нет вещей для этого образа. " +
                     "Сначала добавь фотографии!",
                     "My Wardrobe",
                     MessageBoxButton.OK,
@@ -248,11 +251,19 @@ namespace my_wardrobe
                 return;
             }
 
-            MessageBox.Show(
-                outfit.ToString(),
-                "My Wardrobe",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            // ОТКРЫВАЕМ ОКНО С ФОТОГРАФИЯМИ
+            OutfitWindow window = new OutfitWindow(
+                upper,
+                light,
+                bottom,
+                shoes,
+                head,
+                hands,
+                neck,
+                legs);
+
+            window.Owner = this;
+            window.ShowDialog();
         }
     }
 }

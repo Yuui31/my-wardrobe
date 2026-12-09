@@ -1,25 +1,62 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace my_wardrobe
 {
-    /// <summary>
-    /// Логика взаимодействия для OutfitWindow.xaml
-    /// </summary>
     public partial class OutfitWindow : Window
     {
-        public OutfitWindow()
+        public OutfitWindow(
+            Clothing upper,
+            Clothing light,
+            Clothing bottom,
+            Clothing shoes,
+            Clothing head,
+            Clothing hands,
+            Clothing neck,
+            Clothing legs)
         {
             InitializeComponent();
+
+            SetPhoto(ImgUpper, upper);
+            SetPhoto(ImgLight, light);
+            SetPhoto(ImgBottom, bottom);
+            SetPhoto(ImgShoes, shoes);
+
+            SetPhoto(ImgHead, head);
+            SetPhoto(ImgHands, hands);
+            SetPhoto(ImgNeck, neck);
+            SetPhoto(ImgLegs, legs);
+        }
+
+        private void SetPhoto(Image image, Clothing clothing)
+        {
+            // Если вещь не добавлена, оставляем место пустым
+            if (clothing == null ||
+                string.IsNullOrWhiteSpace(clothing.ImagePath))
+            {
+                return;
+            }
+
+            try
+            {
+                BitmapImage bitmap = new BitmapImage();
+
+                bitmap.BeginInit();
+                bitmap.UriSource =
+                    new Uri(clothing.ImagePath, UriKind.Absolute);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+
+                image.Source = bitmap;
+            }
+            catch
+            {
+                // Если фотография недоступна, место останется пустым
+                image.Source = null;
+            }
         }
     }
 }

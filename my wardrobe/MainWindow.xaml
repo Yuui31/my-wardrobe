@@ -11,6 +11,8 @@
 
     <Window.Resources>
 
+        <!-- КНОПКИ ВРЕМЁН ГОДА -->
+
         <Style x:Key="SeasonButton" TargetType="Button">
             <Setter Property="Height" Value="65"/>
             <Setter Property="Margin" Value="3"/>
@@ -18,18 +20,25 @@
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
+
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
                                 CornerRadius="22">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+
+
+        <!-- КНОПКИ КАТЕГОРИЙ -->
 
         <Style x:Key="CategoryButton" TargetType="Button">
             <Setter Property="Height" Value="68"/>
@@ -38,19 +47,26 @@
             <Setter Property="Foreground" Value="#252525"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
+
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
                                 CornerRadius="18"
                                 Padding="4">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+
+
+        <!-- КНОПКИ АКСЕССУАРОВ -->
 
         <Style x:Key="AccessoryButton" TargetType="Button">
             <Setter Property="Height" Value="115"/>
@@ -62,18 +78,25 @@
             <Setter Property="Background" Value="#FFD18D"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
+
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
                                 CornerRadius="22">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+
+
+        <!-- ГЛАВНАЯ КНОПКА -->
 
         <Style x:Key="MainButton" TargetType="Button">
             <Setter Property="Height" Value="70"/>
@@ -85,6 +108,7 @@
             <Setter Property="BorderBrush" Value="#315C43"/>
             <Setter Property="BorderThickness" Value="7"/>
             <Setter Property="Cursor" Value="Hand"/>
+
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -92,8 +116,11 @@
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="28">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -102,9 +129,12 @@
 
     </Window.Resources>
 
+
     <Grid>
 
+        <!-- ================================= -->
         <!-- ГЛАВНЫЙ ЭКРАН -->
+        <!-- ================================= -->
 
         <Grid x:Name="StartScreen"
               Visibility="Visible">
@@ -143,6 +173,7 @@
                            Foreground="#65977B"
                            HorizontalAlignment="Center"
                            Margin="0,25,0,0"/>
+
             </StackPanel>
 
             <Button Grid.Row="2"
@@ -155,7 +186,9 @@
         </Grid>
 
 
+        <!-- ================================= -->
         <!-- ЭКРАН ВЫБОРА ОДЕЖДЫ -->
+        <!-- ================================= -->
 
         <Grid x:Name="SelectionScreen"
               Visibility="Collapsed"
@@ -166,6 +199,9 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="85"/>
             </Grid.RowDefinitions>
+
+
+            <!-- ЗАГОЛОВОК -->
 
             <TextBlock Grid.Row="0"
                        Text="МОЙ ГАРДЕРОБ"
@@ -187,7 +223,9 @@
                 </Grid.ColumnDefinitions>
 
 
+                <!-- ================================= -->
                 <!-- ЛЕВЫЕ АКСЕССУАРЫ -->
+                <!-- ================================= -->
 
                 <Grid Grid.Column="0">
 
@@ -195,6 +233,9 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
+
+
+                    <!-- ГОЛОВА -->
 
                     <StackPanel Grid.Row="0"
                                 VerticalAlignment="Center">
@@ -205,6 +246,9 @@
                                 Click="OpenCategory_Click"/>
 
                     </StackPanel>
+
+
+                    <!-- РУКИ -->
 
                     <StackPanel Grid.Row="1"
                                 VerticalAlignment="Center">
@@ -219,18 +263,27 @@
                 </Grid>
 
 
-                <!-- ЧЕТЫРЕ СЕЗОНА -->
+                <!-- ================================= -->
+                <!-- ЧЕТЫРЕ ВРЕМЕНИ ГОДА -->
+                <!-- ================================= -->
 
                 <UniformGrid Grid.Column="1"
                              Columns="4"
-                             Margin="0,0,0,0">
+                             Margin="0">
+
 
                     <!-- ЗИМА -->
 
-                    <StackPanel Margin="2">
+                    <StackPanel Margin="2"
+                                Background="Transparent"
+                                Tag="Зима"
+                                MouseEnter="SeasonColumn_MouseEnter"
+                                MouseLeave="SeasonColumn_MouseLeave">
 
                         <Button Content="ЗИМА"
                                 Background="#49BBD5"
+                                Tag="Зима"
+                                Click="Season_Click"
                                 Style="{StaticResource SeasonButton}"/>
 
                         <Button Content="ВЕРХ"
@@ -262,10 +315,16 @@
 
                     <!-- ВЕСНА -->
 
-                    <StackPanel Margin="2">
+                    <StackPanel Margin="2"
+                                Background="Transparent"
+                                Tag="Весна"
+                                MouseEnter="SeasonColumn_MouseEnter"
+                                MouseLeave="SeasonColumn_MouseLeave">
 
                         <Button Content="ВЕСНА"
                                 Background="#D45D9E"
+                                Tag="Весна"
+                                Click="Season_Click"
                                 Style="{StaticResource SeasonButton}"/>
 
                         <Button Content="ВЕРХ"
@@ -297,10 +356,16 @@
 
                     <!-- ОСЕНЬ -->
 
-                    <StackPanel Margin="2">
+                    <StackPanel Margin="2"
+                                Background="Transparent"
+                                Tag="Осень"
+                                MouseEnter="SeasonColumn_MouseEnter"
+                                MouseLeave="SeasonColumn_MouseLeave">
 
                         <Button Content="ОСЕНЬ"
                                 Background="#E4D45D"
+                                Tag="Осень"
+                                Click="Season_Click"
                                 Style="{StaticResource SeasonButton}"/>
 
                         <Button Content="ВЕРХ"
@@ -332,10 +397,16 @@
 
                     <!-- ЛЕТО -->
 
-                    <StackPanel Margin="2">
+                    <StackPanel Margin="2"
+                                Background="Transparent"
+                                Tag="Лето"
+                                MouseEnter="SeasonColumn_MouseEnter"
+                                MouseLeave="SeasonColumn_MouseLeave">
 
                         <Button Content="ЛЕТО"
                                 Background="#65B64E"
+                                Tag="Лето"
+                                Click="Season_Click"
                                 Style="{StaticResource SeasonButton}"/>
 
                         <Button Content="ВЕРХ"
@@ -367,7 +438,9 @@
                 </UniformGrid>
 
 
+                <!-- ================================= -->
                 <!-- ПРАВЫЕ АКСЕССУАРЫ -->
+                <!-- ================================= -->
 
                 <Grid Grid.Column="2">
 
@@ -375,6 +448,9 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
+
+
+                    <!-- ШЕЯ -->
 
                     <StackPanel Grid.Row="0"
                                 VerticalAlignment="Center">
@@ -385,6 +461,9 @@
                                 Click="OpenCategory_Click"/>
 
                     </StackPanel>
+
+
+                    <!-- НОГИ -->
 
                     <StackPanel Grid.Row="1"
                                 VerticalAlignment="Center">
@@ -401,7 +480,9 @@
             </Grid>
 
 
+            <!-- ================================= -->
             <!-- НИЖНИЕ КНОПКИ -->
+            <!-- ================================= -->
 
             <Button Grid.Row="2"
                     Content="← НАЗАД"
@@ -426,4 +507,6 @@
         </Grid>
 
     </Grid>
+
 </Window>
+

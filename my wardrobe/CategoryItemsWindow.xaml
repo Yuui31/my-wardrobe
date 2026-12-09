@@ -25,13 +25,13 @@
                        Text="МОИ ВЕЩИ"
                        FontSize="30"
                        FontWeight="Bold"
-                       Foreground="#315C43"/>
+                       Foreground="#315C43" FontFamily="Century Gothic"/>
 
             <TextBlock x:Name="CategoryDescription"
-                       Text="Добавляй фотографии одежды"
+                       Text="Добавь фотографии одежды"
                        FontSize="15"
                        Foreground="#648675"
-                       Margin="0,5,0,0"/>
+                       Margin="0,5,0,0" FontFamily="Century Gothic"/>
 
         </StackPanel>
 
@@ -55,18 +55,18 @@
                     BorderThickness="0"
                     Margin="0,0,8,0"
                     Cursor="Hand"
-                    Click="AddPhoto_Click"/>
+                    Click="AddPhoto_Click" FontFamily="Century Gothic"/>
 
             <Button Grid.Column="1"
                     Content="−  УДАЛИТЬ"
                     FontSize="17"
                     FontWeight="SemiBold"
-                    Background="#D9829E"
+                    Background="#E084B2"
                     Foreground="White"
                     BorderThickness="0"
                     Margin="8,0,0,0"
                     Cursor="Hand"
-                    Click="RemovePhoto_Click"/>
+                    Click="RemovePhoto_Click" FontFamily="Century Gothic"/>
 
         </Grid>
 
@@ -92,7 +92,7 @@
                 <ListBox x:Name="ClothesList"
                          Background="Transparent"
                          BorderThickness="0"
-                         SelectionMode="Single">
+                         SelectionMode="Single" FontFamily="Century Gothic" SelectionChanged="ClothesList_SelectionChanged">
 
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -150,7 +150,7 @@
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
                 Cursor="Hand"
-                Click="Close_Click"/>
+                Click="Close_Click" FontFamily="Century Gothic"/>
 
     </Grid>
 </Window>

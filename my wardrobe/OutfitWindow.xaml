@@ -2,41 +2,38 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Твой образ"
-        Width="450"
-        Height="800"
-        MinWidth="450"
-        MinHeight="800"
-        MaxWidth="450"
-        MaxHeight="800"
+        Width="405"
+        Height="720"
+        MinWidth="405"
+        MinHeight="720"
+        MaxWidth="405"
+        MaxHeight="720"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Background="#F8F8F5">
+        Background="#FFD5EF">
 
-    <Grid Margin="18">
+    <Grid Margin="12">
         <Grid.RowDefinitions>
-            <RowDefinition Height="75"/>
+            <RowDefinition Height="65"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- ЗАГОЛОВОК -->
         <Border Grid.Row="0"
-                Background="#BCE8D9"
+                Background="#C8FFEA"
                 CornerRadius="18"
-                Margin="0,0,0,15">
-
+                Margin="0,0,0,10">
             <TextBlock Text="ТВОЙ ОБРАЗ"
-                       FontSize="27"
+                       FontSize="24"
                        FontWeight="Bold"
                        Foreground="#294B42"
                        HorizontalAlignment="Center"
-                       VerticalAlignment="Center"/>
+                       VerticalAlignment="Center" FontFamily="Century Gothic"/>
         </Border>
 
-        <!-- ФОТОГРАФИИ -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
@@ -47,140 +44,84 @@
             </Grid.RowDefinitions>
 
             <!-- ВЕРХ -->
-            <StackPanel Grid.Row="0" Grid.Column="0"
-                        Margin="3,3,8,8">
-                <TextBlock Text="ВЕРХ"
-                           FontSize="13"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="3,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgUpper"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <Border Grid.Row="0" Grid.Column="0"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="3,29,2,154"
+                    Height="125" Grid.RowSpan="2">
+                <Image x:Name="ImgUpper" Stretch="Uniform" Margin="0,0,0,-1"/>
+            </Border>
 
-            <!-- АКСЕССУАР ДЛЯ ГОЛОВЫ -->
-            <StackPanel Grid.Row="0" Grid.Column="1"
-                        Margin="3">
-                <TextBlock Text="ГОЛОВА"
-                           FontSize="11"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="2,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgHead"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <!-- ГОЛОВА -->
+            <Border Grid.Row="0" Grid.Column="1"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="42,14,3,15"
+                    Height="125">
+                <Image x:Name="ImgHead" Stretch="Uniform" Margin="2,0,0,0"/>
+            </Border>
 
             <!-- ЛЁГКАЯ ОДЕЖДА -->
-            <StackPanel Grid.Row="1" Grid.Column="0"
-                        Margin="3,3,8,8">
-                <TextBlock Text="ЛЁГКАЯ ОДЕЖДА"
-                           FontSize="13"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="3,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgLight"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <Border Grid.Row="1" Grid.Column="0"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="3"
+                    Height="125">
+                <Image x:Name="ImgLight" Stretch="Uniform"/>
+            </Border>
 
-            <!-- АКСЕССУАР ДЛЯ РУК -->
-            <StackPanel Grid.Row="1" Grid.Column="1"
-                        Margin="3">
-                <TextBlock Text="РУКИ"
-                           FontSize="11"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="2,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgHands"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <!-- РУКИ -->
+            <Border Grid.Row="1" Grid.Column="1"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="42,14,3,15"
+                    Height="125">
+                <Image x:Name="ImgHands" Stretch="Uniform"/>
+            </Border>
 
             <!-- НИЗ -->
-            <StackPanel Grid.Row="2" Grid.Column="0"
-                        Margin="3,3,8,8">
-                <TextBlock Text="НИЗ"
-                           FontSize="13"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="3,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgBottom"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <Border Grid.Row="2" Grid.Column="0"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="3,0,2,28"
+                    Height="125">
+                <Image x:Name="ImgBottom" Stretch="Uniform" Margin="0,-12,0,12"/>
+            </Border>
 
-            <!-- АКСЕССУАР ДЛЯ ШЕИ -->
-            <StackPanel Grid.Row="2" Grid.Column="1"
-                        Margin="3">
-                <TextBlock Text="ШЕЯ"
-                           FontSize="11"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="2,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgNeck"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <!-- ШЕЯ -->
+            <Border Grid.Row="2" Grid.Column="1"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="42,14,3,14"
+                    Height="125">
+                <Image x:Name="ImgNeck" Stretch="Uniform" Margin="2,0,0,0"/>
+            </Border>
 
             <!-- ОБУВЬ -->
-            <StackPanel Grid.Row="3" Grid.Column="0"
-                        Margin="3,3,8,3">
-                <TextBlock Text="ОБУВЬ"
-                           FontSize="13"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="3,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgShoes"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <Border Grid.Row="2" Grid.Column="0"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="4,142,2,40"
+                    Height="125" Grid.RowSpan="2">
+                <Image x:Name="ImgShoes" Stretch="Uniform"/>
+            </Border>
 
-            <!-- АКСЕССУАР ДЛЯ НОГ -->
-            <StackPanel Grid.Row="3" Grid.Column="1"
-                        Margin="3">
-                <TextBlock Text="НОГИ"
-                           FontSize="11"
-                           FontWeight="Bold"
-                           Foreground="#536B62"
-                           Margin="2,0,0,5"/>
-                <Border Background="#EAEDE9"
-                        CornerRadius="13"
-                        ClipToBounds="True"
-                        Height="145">
-                    <Image x:Name="ImgLegs"
-                           Stretch="UniformToFill"/>
-                </Border>
-            </StackPanel>
+            <!-- НОГИ -->
+            <Border Grid.Row="3" Grid.Column="1"
+                    Background="#E084B2"
+                    CornerRadius="13"
+                    ClipToBounds="True"
+                    Margin="42,15,3,14"
+                    Height="125">
+                <Image x:Name="ImgLegs" Stretch="Uniform" Margin="2,0,0,0"/>
+            </Border>
 
         </Grid>
     </Grid>

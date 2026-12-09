@@ -115,5 +115,10 @@ namespace my_wardrobe
         {
             Close();
         }
+
+        private void ClothesList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }

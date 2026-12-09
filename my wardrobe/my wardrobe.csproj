@@ -9,4 +9,12 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="ФОН.PNG" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="ФОН.PNG" />
+  </ItemGroup>
+
 </Project>

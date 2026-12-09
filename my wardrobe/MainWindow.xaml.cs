@@ -1,6 +1,4 @@
 ﻿
-
-using System;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,90 +7,59 @@ namespace my_wardrobe
 {
     public partial class MainWindow : Window
     {
-        private readonly Random random = new Random();
-
-        private readonly string[] outfits =
-        {
-            "Нежный повседневный образ ♡",
-            "Стильный городской образ ✧",
-            "Романтичный весенний образ 🌸",
-            "Минималистичный образ 🤍",
-            "Уютный образ на каждый день"
-        };
-
-        // Список одежды
-        public ObservableCollection<Clothing> Clothes { get; set; }
+        private ObservableCollection<Clothing> Clothes =
+            new ObservableCollection<Clothing>();
 
         public MainWindow()
         {
             InitializeComponent();
-
-            Clothes = new ObservableCollection<Clothing>();
-
-            ClothingItemsControl.ItemsSource = Clothes;
         }
 
-        // Изменение температуры
-        private void TemperatureSlider_ValueChanged(
-            object sender,
-            RoutedPropertyChangedEventArgs<double> e)
+        // Переход с главного экрана
+        private void OpenWardrobe_Click(object sender, RoutedEventArgs e)
         {
-            if (TemperatureText != null && TemperatureSlider != null)
-            {
-                int temperature = (int)TemperatureSlider.Value;
-
-                TemperatureText.Text =
-                    (temperature > 0 ? "+" : "") +
-                    temperature + " °C";
-            }
+            StartScreen.Visibility = Visibility.Collapsed;
+            SelectionScreen.Visibility = Visibility.Visible;
         }
 
-        // Генерация образа
-        private void GenerateOutfit_Click(
-            object sender,
-            RoutedEventArgs e)
+        // Возвращение на главный экран
+        private void Back_Click(object sender, RoutedEventArgs e)
         {
-            int index = random.Next(outfits.Length);
+            SelectionScreen.Visibility = Visibility.Collapsed;
+            StartScreen.Visibility = Visibility.Visible;
+        }
 
-            OutfitDescription.Text = outfits[index];
+        // Открытие выбранной категории
+        private void OpenCategory_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
 
-            OutfitIcon.Text = "👗";
+            if (button == null || button.Tag == null)
+                return;
 
+            string[] parts = button.Tag.ToString().Split('|');
+
+            if (parts.Length != 2)
+                return;
+
+            string season = parts[0];
+            string category = parts[1];
+
+            CategoryItemsWindow window =
+                new CategoryItemsWindow(Clothes, season, category);
+
+            window.Owner = this;
+            window.ShowDialog();
+        }
+
+        // Пока заглушка для генерации образа
+        private void GenerateOutfit_Click(object sender, RoutedEventArgs e)
+        {
             MessageBox.Show(
-                "Новый образ успешно создан!",
+                "Твой гардероб готов к созданию образов! ♡",
                 "My Wardrobe",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
-        }
-
-        // Добавление одежды
-        private void AddClothing_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            AddClothingWindow window = new AddClothingWindow();
-
-            window.Owner = this;
-
-            if (window.ShowDialog() == true)
-            {
-                Clothing newClothing = new Clothing()
-                {
-                    Name = window.ClothingName,
-                    Category = window.Category,
-                    Color = window.Color,
-                    Season = window.Season,
-                    ImagePath = window.ImagePath
-                };
-
-                Clothes.Add(newClothing);
-
-                MessageBox.Show(
-                    "Вещь успешно добавлена в гардероб! ♡",
-                    "My Wardrobe",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-            }
         }
     }
 }

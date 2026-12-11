@@ -57,7 +57,7 @@ namespace my_wardrobe
 
             dialog.Title = "Выбери фотографию";
             dialog.Filter =
-                "Изображения|*.jpg;*.jpeg;*.png;*.bmp";
+                "Изображения|*.jpg;*.jpeg;*.jfif;*.png;*.bmp";
 
             if (dialog.ShowDialog() == true)
             {

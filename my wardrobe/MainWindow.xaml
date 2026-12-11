@@ -41,9 +41,9 @@
         <!-- КНОПКИ КАТЕГОРИЙ -->
 
         <Style x:Key="CategoryButton" TargetType="Button">
-            <Setter Property="Height" Value="68"/>
-            <Setter Property="Margin" Value="3"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="80"/>
+            <Setter Property="Margin" Value="25"/>
+            <Setter Property="FontSize" Value="24"/>
             <Setter Property="Foreground" Value="#252525"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -64,7 +64,6 @@
                 </Setter.Value>
             </Setter>
         </Style>
-
 
         <!-- КНОПКИ АКСЕССУАРОВ -->
 
@@ -94,7 +93,6 @@
                 </Setter.Value>
             </Setter>
         </Style>
-
 
         <!-- ГЛАВНАЯ КНОПКА -->
 
@@ -132,9 +130,7 @@
 
     <Grid>
 
-        <!-- ================================= -->
         <!-- ГЛАВНЫЙ ЭКРАН -->
-        <!-- ================================= -->
 
         <Grid x:Name="StartScreen"
               Visibility="Visible" Margin="-10,0,10,0">
@@ -184,9 +180,9 @@
         </Grid>
 
 
-        <!-- ================================= -->
+
         <!-- ЭКРАН ВЫБОРА ОДЕЖДЫ -->
-        <!-- ================================= -->
+
 
         <Grid x:Name="SelectionScreen"
               Visibility="Collapsed"
@@ -221,9 +217,7 @@
                 </Grid.ColumnDefinitions>
 
 
-                <!-- ================================= -->
                 <!-- ЛЕВЫЕ АКСЕССУАРЫ -->
-                <!-- ================================= -->
 
                 <Grid Grid.Column="0">
 
@@ -260,10 +254,7 @@
 
                 </Grid>
 
-
-                <!-- ================================= -->
                 <!-- ЧЕТЫРЕ ВРЕМЕНИ ГОДА -->
-                <!-- ================================= -->
 
                 <UniformGrid Grid.Column="1"
                              Columns="4"
@@ -436,9 +427,7 @@
                 </UniformGrid>
 
 
-                <!-- ================================= -->
                 <!-- ПРАВЫЕ АКСЕССУАРЫ -->
-                <!-- ================================= -->
 
                 <Grid Grid.Column="2">
 
@@ -478,9 +467,7 @@
             </Grid>
 
 
-            <!-- ================================= -->
             <!-- НИЖНИЕ КНОПКИ -->
-            <!-- ================================= -->
 
             <Button Grid.Row="2"
                     Content="← НАЗАД"
